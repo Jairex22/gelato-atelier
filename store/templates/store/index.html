@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Gelato Atelier — helado artesanal premium con pedidos online.">
+<title>Gelato Atelier</title>
+<style>
+:root{--bg:#fff9f5;--ink:#201a17;--muted:#756b65;--line:#eadfd8;--card:#fff;--accent:#ff6f91;--accent2:#ffb46b;--shadow:0 22px 70px rgba(68,43,30,.12)}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-family:Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,sans-serif;background:radial-gradient(circle at 0 0,color-mix(in srgb,var(--accent) 16%, transparent),transparent 28rem),var(--bg);color:var(--ink)}
+a{color:inherit;text-decoration:none}button,input,textarea{font:inherit}button{cursor:pointer}.container{width:min(1180px,calc(100% - 28px));margin:auto}
+nav{position:sticky;top:14px;z-index:20;margin-top:14px;display:flex;justify-content:space-between;align-items:center;padding:11px 14px 11px 18px;border:1px solid rgba(255,255,255,.9);background:rgba(255,255,255,.78);backdrop-filter:blur(18px);border-radius:999px;box-shadow:0 10px 35px rgba(70,45,31,.08)}
+.brand{display:flex;gap:10px;align-items:center;font-weight:900;letter-spacing:-.03em}.mark{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,var(--accent),var(--accent2));color:#fff}
+.navlinks{display:flex;gap:24px;font-size:.92rem;font-weight:700}.cartbtn,.btn{border:0;border-radius:999px;font-weight:800}.cartbtn{width:45px;height:45px;background:#201a17;color:#fff;position:relative}.count{position:absolute;right:-3px;top:-5px;background:var(--accent);min-width:19px;height:19px;padding:0 4px;border-radius:999px;display:grid;place-items:center;font-size:.68rem}
+.hero{min-height:82vh;display:grid;grid-template-columns:1.05fr .95fr;align-items:center;gap:28px;padding:70px 0}.eyebrow{display:inline-block;padding:8px 12px;border:1px solid var(--line);background:rgba(255,255,255,.7);border-radius:999px;font-size:.75rem;font-weight:900;letter-spacing:.08em;text-transform:uppercase}
+h1{font-family:Georgia,serif;font-size:clamp(3.7rem,8vw,7.6rem);line-height:.88;letter-spacing:-.06em;margin:18px 0 24px}h2{font-family:Georgia,serif;font-size:clamp(2.4rem,4vw,4rem);letter-spacing:-.04em;margin:0}p{color:var(--muted);line-height:1.7}.hero p{font-size:1.08rem;max-width:650px}.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:26px}.btn{padding:14px 19px}.primary{background:linear-gradient(135deg,var(--accent),var(--accent2));color:white;box-shadow:0 14px 30px color-mix(in srgb,var(--accent) 28%, transparent)}.secondary{background:#fff;border:1px solid var(--line)}
+.art{height:580px;border-radius:44px;background:linear-gradient(145deg,color-mix(in srgb,var(--accent) 28%, white),#fff1dc);position:relative;overflow:hidden;box-shadow:var(--shadow)}.orb{position:absolute;width:350px;height:350px;border-radius:50%;background:rgba(255,255,255,.45);left:50%;top:44%;transform:translate(-50%,-50%)}.ice{position:absolute;left:50%;top:48%;transform:translate(-50%,-50%);font-size:13rem;filter:drop-shadow(0 25px 25px rgba(50,30,20,.16))}.float{position:absolute;background:rgba(255,255,255,.82);backdrop-filter:blur(12px);padding:14px 16px;border-radius:18px;box-shadow:0 12px 35px rgba(50,30,20,.1);font-weight:800}.f1{left:20px;top:22px}.f2{right:20px;bottom:24px}
+.section{padding:86px 0}.sectionhead{display:flex;justify-content:space-between;gap:30px;align-items:end;margin-bottom:28px}.sectionhead p{max-width:520px}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}.product{background:rgba(255,255,255,.8);border:1px solid rgba(255,255,255,.95);padding:13px;border-radius:28px;box-shadow:0 12px 36px rgba(70,45,31,.06)}.visual{height:230px;border-radius:20px;background:linear-gradient(145deg,color-mix(in srgb,var(--accent) 15%, white),#fff7ee);display:grid;place-items:center;position:relative;font-size:7rem}.tag{position:absolute;left:12px;top:12px;background:#fff;padding:7px 9px;border-radius:999px;font-size:.7rem;font-weight:900}.info{padding:15px 5px 4px}.top{display:flex;justify-content:space-between;gap:15px}.price{font-weight:900}.add{width:100%;margin-top:11px;border:0;background:#201a17;color:#fff;padding:12px;border-radius:14px;font-weight:800}
+.story{display:grid;grid-template-columns:1fr 1fr;gap:18px}.storycard{background:#201a17;color:#fff;border-radius:34px;padding:34px}.storycard p{color:#cfc7c2}.storylight{background:#fff;color:#201a17;border:1px solid var(--line)}.storylight p{color:var(--muted)}.metric{font-family:Georgia,serif;font-size:4rem;color:var(--accent);font-weight:800}.quote{font-size:1.15rem}
+footer{padding:42px 0;border-top:1px solid var(--line);margin-top:60px}.foot{display:flex;justify-content:space-between;gap:20px;align-items:center;color:var(--muted)}
+.overlay{position:fixed;inset:0;background:rgba(20,15,12,.35);backdrop-filter:blur(4px);opacity:0;pointer-events:none;transition:.25s;z-index:40}.overlay.open{opacity:1;pointer-events:auto}.drawer{position:fixed;right:0;top:0;width:min(430px,100%);height:100%;background:#fffaf7;z-index:50;padding:20px;transform:translateX(105%);transition:.3s;display:flex;flex-direction:column;box-shadow:-20px 0 60px rgba(40,25,15,.16)}.drawer.open{transform:none}.drawerhead{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line);padding-bottom:14px}.close{border:1px solid var(--line);background:white;width:40px;height:40px;border-radius:50%}.cartlist{flex:1;overflow:auto}.cartitem{display:grid;grid-template-columns:1fr auto;gap:12px;padding:14px 0;border-bottom:1px solid var(--line)}.qty{display:flex;gap:7px;align-items:center;margin-top:6px}.qty button{width:26px;height:26px;border-radius:50%;border:1px solid var(--line);background:#fff}.total{display:flex;justify-content:space-between;font-weight:900;font-size:1.2rem;margin:14px 0}.checkout{width:100%;border:0;border-radius:14px;padding:13px;background:var(--accent);color:white;font-weight:900}.form{display:grid;gap:10px;margin-top:14px}.form input,.form textarea{width:100%;border:1px solid var(--line);border-radius:13px;padding:12px;background:#fff}.form textarea{min-height:80px;resize:vertical}.small{font-size:.82rem;color:var(--muted)}.status{margin-top:10px;font-size:.85rem;font-weight:800}
+@media(max-width:900px){.navlinks{display:none}.hero,.story{grid-template-columns:1fr}.hero{padding-top:40px}.grid{grid-template-columns:1fr 1fr}.art{height:460px}}
+@media(max-width:620px){.grid{grid-template-columns:1fr}.hero{min-height:auto}.art{height:390px}.ice{font-size:9rem}.sectionhead{display:block}.foot{display:block}}
+</style>
+</head>
+<body>
+<div class="container">
+<nav>
+<a class="brand" href="/"><span class="mark">✦</span><span>Gelato Atelier</span></a>
+<div class="navlinks"><a href="#sabores">Sabores</a><a href="#historia">Historia</a><a href="/admin">Administrar</a></div>
+<button class="cartbtn" onclick="openCart()">🛍️ <span class="count" id="count">0</span></button>
+</nav>
+
+<section class="hero">
+<div>
+<span class="eyebrow">Lotes pequeños · ingredientes reales</span>
+<h1>Helado artesanal, diseño contemporáneo</h1>
+<p>Una experiencia de helado artesanal con una identidad visual premium, compra rápida y pedidos conectados directamente con el negocio.</p>
+<div class="actions"><a class="btn primary" href="#sabores">Explorar sabores →</a><a class="btn secondary" href="#historia">Nuestra historia</a></div>
+</div>
+<div class="art"><div class="orb"></div><div class="ice">🍨</div><div class="float f1">Hecho hoy ✨</div><div class="float f2">4.9/5 · clientes felices</div></div>
+</section>
+</div>
+
+<section class="section" id="sabores"><div class="container">
+<div class="sectionhead"><div><span class="eyebrow">Menú</span><h2 style="margin-top:12px">Sabores que sí recuerdas.</h2></div><p>Catálogo conectado al backend. Los precios que ve el usuario son los mismos que valida el servidor al generar el pedido.</p></div>
+<div class="grid" id="products"></div>
+</div></section>
+
+<section class="section" id="historia"><div class="container story">
+<div class="storycard"><div class="metric">72h</div><h2>De desarrollo detrás de una experiencia sencilla.</h2><p>No todo lo premium necesita ser complicado. La interfaz mantiene el foco en el producto y el backend se encarga de pedidos, persistencia y administración.</p></div>
+<div class="storycard storylight"><span class="eyebrow">Diseño humano</span><h2 style="margin-top:15px">Menos ruido. Más producto.</h2><p class="quote">“Queríamos una tienda que pareciera una marca real desde el primer segundo, no una plantilla genérica.”</p><p>Responsive, rápida, clara y preparada para personalizarse con fotografías, dominio y pagos del cliente.</p></div>
+</div></section>
+
+<footer><div class="container foot"><strong>Gelato Atelier</strong><span>Demo comercial · Frontend + backend real</span></div></footer>
+
+<div class="overlay" id="overlay" onclick="closeCart()"></div>
+<aside class="drawer" id="drawer">
+<div class="drawerhead"><div><span class="small">Tu compra</span><h3 style="margin:3px 0">Carrito</h3></div><button class="close" onclick="closeCart()">✕</button></div>
+<div class="cartlist" id="cartlist"></div>
+<div>
+<div class="total"><span>Total</span><span id="total">$0</span></div>
+<form class="form" id="checkoutForm">
+<input name="name" required placeholder="Nombre">
+<input name="phone" required placeholder="Teléfono">
+<input name="address" required placeholder="Dirección de entrega">
+<textarea name="notes" placeholder="Notas del pedido"></textarea>
+<button class="checkout" type="submit">Crear pedido</button>
+<div class="status" id="status"></div>
+</form>
+</div>
+</aside>
+
+<script>
+let catalog=[],cart=JSON.parse(localStorage.getItem("gelato-atelier-cart")||"[]");
+const money=v=>new Intl.NumberFormat("es-MX",{style:"currency",currency:"MXN",maximumFractionDigits:0}).format(v);
+function save(){localStorage.setItem("gelato-atelier-cart",JSON.stringify(cart))}
+function openCart(){drawer.classList.add("open");overlay.classList.add("open")}
+function closeCart(){drawer.classList.remove("open");overlay.classList.remove("open")}
+function add(id){const x=cart.find(i=>i.productId===id);if(x)x.qty++;else cart.push({productId:id,qty:1});save();renderCart();openCart()}
+function qty(id,d){const x=cart.find(i=>i.productId===id);if(!x)return;x.qty+=d;if(x.qty<=0)cart=cart.filter(i=>i.productId!==id);save();renderCart()}
+function renderProducts(){products.innerHTML=catalog.map(p=>`<article class="product"><div class="visual"><span class="tag">${p.tag||"Artesanal"}</span>${p.emoji}</div><div class="info"><div class="top"><div><strong>${p.name}</strong><p style="margin:6px 0 0;font-size:.9rem">${p.desc}</p></div><span class="price">${money(p.price)}</span></div><button class="add" onclick='add(${JSON.stringify(p.id)})'>Agregar al carrito</button></div></article>`).join("")}
+function renderCart(){count.textContent=cart.reduce((s,i)=>s+i.qty,0);let t=0;cartlist.innerHTML=cart.length?cart.map(i=>{const p=catalog.find(x=>x.id===i.productId);if(!p)return"";t+=p.price*i.qty;return `<div class="cartitem"><div><strong>${p.name}</strong><div class="small">${money(p.price)} c/u</div><div class="qty"><button onclick='qty(${JSON.stringify(p.id)},-1)' type="button">−</button><strong>${i.qty}</strong><button onclick='qty(${JSON.stringify(p.id)},1)' type="button">+</button></div></div><strong>${money(p.price*i.qty)}</strong></div>`}).join(""):`<p style="text-align:center;padding:50px 0;color:var(--muted)">Tu carrito está vacío.</p>`;total.textContent=money(t)}
+async function load(){const r=await fetch("/api/products");catalog=await r.json();renderProducts();renderCart()}
+checkoutForm.addEventListener("submit",async e=>{e.preventDefault();status.textContent="";if(!cart.length)return status.textContent="Agrega al menos un producto.";const f=Object.fromEntries(new FormData(e.currentTarget).entries());const r=await fetch("/api/orders",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({customer:{name:f.name,phone:f.phone,address:f.address},notes:f.notes,items:cart})});const d=await r.json();if(!r.ok)return status.textContent=d.error||"No se pudo crear el pedido.";cart=[];save();renderCart();e.currentTarget.reset();status.textContent=`Pedido ${d.order.orderNumber} creado por ${money(d.order.total)}`;})
+load();
+</script>
+</body></html>
